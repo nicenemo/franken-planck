@@ -25,22 +25,23 @@ L'arborescence est structurée de manière à ce que le compilateur QMK puisse m
 .
 ├── LICENSE
 ├── README.md
+├── qmk.json                          # QMK userspace build targets
 ├── angelas-franken-planck.pdf        # Aperçu du layout d'Angela
 ├── franken-planck.pdf                # Aperçu du layout Franken-Planck
 ├── macropad-angela.pdf               # Aperçu du layout du Macropad
 └── keyboards/
     └── planck/
-        └── rev6/
+        └── rev6_drop/
             └── keymaps/
-                ├── angelas-franken-planck/
-                │   ├── angelas-franken-planck.json
+                ├── angelas_franken_planck/
+                │   ├── keymap.json
                 │   ├── config.h
                 │   └── rules.mk
-                ├── franken-planck/
-                │   ├── franken-planck.json
+                ├── franken_planck/
+                │   ├── keymap.json
                 │   ├── config.h
                 │   └── rules.mk
-                └── macropad-angela/
+                └── macropad_angela/
                     ├── keymap.json
                     ├── config.h
                     └── rules.mk
@@ -54,20 +55,22 @@ Ce dépôt résidant en dehors de la structure de répertoires standard de QMK, 
 
 Exécutez la commande suivante à la racine de ce projet :
 
-
+```bash
+qmk config user.overlay_dir="$(pwd)"
+```
 
 ### 2. Build du Firmware
 
 Utilisez les commandes de compilation standards. QMK détectera et analysera automatiquement les fichiers .json pour générer les binaires :
 
 # Compiler le layout Franken-Planck
-qmk compile keyboards/planck/rev6/keymaps/franken-planck/franken-planck.json
+qmk compile -kb planck/rev6_drop -km franken_planck
 
 # Compiler le layout d'Angela (Planck)
-qmk compile keyboards/planck/rev6/keymaps/angelas-franken-planck/angelas-franken-planck.json
+qmk compile -kb planck/rev6_drop -km angelas_franken_planck
 
 # Compiler le layout du Macropad
-qmk compile keyboards/planck/rev6/keymaps/macropad-angela/keymap.json
+qmk compile -kb planck/rev6_drop -km macropad_angela
 
 
 ---

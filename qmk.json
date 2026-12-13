@@ -1,0 +1,8 @@
+{
+  "userspace_version": "1.1",
+  "build_targets": [
+    ["planck/rev6_drop", "franken_planck"],
+    ["planck/rev6_drop", "angelas_franken_planck"],
+    ["planck/rev6_drop", "macropad_angela"]
+  ]
+}

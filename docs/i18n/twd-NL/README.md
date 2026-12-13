@@ -25,22 +25,23 @@ De mappen bint zo inricht dat de QMK-compiler de bestanden direct kan mappen op 
 .
 ├── LICENSE
 ├── README.md
+├── qmk.json                          # QMK userspace build targets
 ├── angelas-franken-planck.pdf        # Layoutoverzicht Angela
 ├── franken-planck.pdf                # Layoutoverzicht Franken-Planck
 ├── macropad-angela.pdf               # Layoutoverzicht Macropad
 └── keyboards/
     └── planck/
-        └── rev6/
+        └── rev6_drop/
             └── keymaps/
-                ├── angelas-franken-planck/
-                │   ├── angelas-franken-planck.json
+                ├── angelas_franken_planck/
+                │   ├── keymap.json
                 │   ├── config.h
                 │   └── rules.mk
-                ├── franken-planck/
-                │   ├── franken-planck.json
+                ├── franken_planck/
+                │   ├── keymap.json
                 │   ├── config.h
                 │   └── rules.mk
-                └── macropad-angela/
+                └── macropad_angela/
                     ├── keymap.json
                     ├── config.h
                     └── rules.mk
@@ -54,20 +55,22 @@ Umdat disse repository buten de standaard QMK-mappenstructuur steet, mu'j de CLI
 
 Voer dit commando ut in de hoofdmap van dit project:
 
-
+```bash
+qmk config user.overlay_dir="$(pwd)"
+```
 
 ### 2. Firmware bouwen
 
 Gebroek de standaard compileer-opdrachten. QMK pakt automatisch de .json-bestanden op om de firmware te genereren:
 
 # Bouw Franken-Planck
-qmk compile keyboards/planck/rev6/keymaps/franken-planck/franken-planck.json
+qmk compile -kb planck/rev6_drop -km franken_planck
 
 # Bouw Angela's Planck
-qmk compile keyboards/planck/rev6/keymaps/angelas-franken-planck/angelas-franken-planck.json
+qmk compile -kb planck/rev6_drop -km angelas_franken_planck
 
 # Bouw Macropad
-qmk compile keyboards/planck/rev6/keymaps/macropad-angela/keymap.json
+qmk compile -kb planck/rev6_drop -km macropad_angela
 
 
 ---

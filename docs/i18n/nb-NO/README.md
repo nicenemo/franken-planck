@@ -25,22 +25,23 @@ Mappene er strukturert slik at QMK-compileren kan mappe filene direkte over på 
 .
 ├── LICENSE
 ├── README.md
+├── qmk.json                          # QMK userspace build targets
 ├── angelas-franken-planck.pdf        # Layoutoversikt Angela
 ├── franken-planck.pdf                # Layoutoversikt Franken-Planck
 ├── macropad-angela.pdf               # Layoutoversikt Macropad
 └── keyboards/
     └── planck/
-        └── rev6/
+        └── rev6_drop/
             └── keymaps/
-                ├── angelas-franken-planck/
-                │   ├── angelas-franken-planck.json
+                ├── angelas_franken_planck/
+                │   ├── keymap.json
                 │   ├── config.h
                 │   └── rules.mk
-                ├── franken-planck/
-                │   ├── franken-planck.json
+                ├── franken_planck/
+                │   ├── keymap.json
                 │   ├── config.h
                 │   └── rules.mk
-                └── macropad-angela/
+                └── macropad_angela/
                     ├── keymap.json
                     ├── config.h
                     └── rules.mk
@@ -54,20 +55,22 @@ Siden dette arkivet ligger utenfor den standard QMK-mappestrukturen, må du eksp
 
 Kjør denne kommandoen i rotmappen til dette prosjektet:
 
-
+```bash
+qmk config user.overlay_dir="$(pwd)"
+```
 
 ### 2. Bygge Firmware
 
 Bruk de standard kompileringskommandoene. QMK vil automatisk fange opp og tolke .json-filene for å generere binærfilene:
 
 # Bygg Franken-Planck
-qmk compile keyboards/planck/rev6/keymaps/franken-planck/franken-planck.json
+qmk compile -kb planck/rev6_drop -km franken_planck
 
 # Bygg Angela's Planck
-qmk compile keyboards/planck/rev6/keymaps/angelas-franken-planck/angelas-franken-planck.json
+qmk compile -kb planck/rev6_drop -km angelas_franken_planck
 
 # Bygg Macropad
-qmk compile keyboards/planck/rev6/keymaps/macropad-angela/keymap.json
+qmk compile -kb planck/rev6_drop -km macropad_angela
 
 
 ---

@@ -27,23 +27,24 @@ The directories are structured precisely so that the QMK compiler can map the fi
 .
 ├── LICENSE
 ├── README.md
+├── qmk.json                          # QMK userspace build targets
 ├── angelas-franken-planck.pdf        # Layout overview Angela
 ├── franken-planck.pdf                # Layout overview Franken-Planck
 ├── macropad-angela.pdf               # Layout overview Macropad
 ├── docs                              # documentation folder
 └── keyboards/
     └── planck/
-        └── rev6/
+        └── rev6_drop/
             └── keymaps/
-                ├── angelas-franken-planck/
-                │   ├── angelas-franken-planck.json
+                ├── angelas_franken_planck/
+                │   ├── keymap.json
                 │   ├── config.h
                 │   └── rules.mk
-                ├── franken-planck/
-                │   ├── franken-planck.json
+                ├── franken_planck/
+                │   ├── keymap.json
                 │   ├── config.h
                 │   └── rules.mk
-                └── macropad-angela/
+                └── macropad_angela/
                     ├── keymap.json
                     ├── config.h
                     └── rules.mk
@@ -57,20 +58,22 @@ Because this repository resides outside the standard QMK directory structure, yo
 
 Execute the following command within the root directory of this project:
 
-
+```bash
+qmk config user.overlay_dir="$(pwd)"
+```
 
 ### 2. Building the Firmware
 
 Utilize the standard compilation commands. QMK will automatically detect and parse the .json files to generate the binaries:
 
 # Build Franken-Planck
-qmk compile keyboards/planck/rev6/keymaps/franken-planck/franken-planck.json
+qmk compile -kb planck/rev6_drop -km franken_planck
 
 # Build Angela's Planck
-qmk compile keyboards/planck/rev6/keymaps/angelas-franken-planck/angelas-franken-planck.json
+qmk compile -kb planck/rev6_drop -km angelas_franken_planck
 
 # Build Macropad
-qmk compile keyboards/planck/rev6/keymaps/macropad-angela/keymap.json
+qmk compile -kb planck/rev6_drop -km macropad_angela
 
 
 ---

@@ -25,22 +25,23 @@
 .
 ├── LICENSE
 ├── README.md
+├── qmk.json                          # QMK userspace build targets
 ├── angelas-franken-planck.pdf        # Layout overview Angela
 ├── franken-planck.pdf                # Layout overview Franken-Planck
 ├── macropad-angela.pdf               # Layout overview Macropad
 └── keyboards/
     └── planck/
-        └── rev6/
+        └── rev6_drop/
             └── keymaps/
-                ├── angelas-franken-planck/
-                │   ├── angelas-franken-planck.json
+                ├── angelas_franken_planck/
+                │   ├── keymap.json
                 │   ├── config.h
                 │   └── rules.mk
-                ├── franken-planck/
-                │   ├── franken-planck.json
+                ├── franken_planck/
+                │   ├── keymap.json
                 │   ├── config.h
                 │   └── rules.mk
-                └── macropad-angela/
+                └── macropad_angela/
                     ├── keymap.json
                     ├── config.h
                     └── rules.mk
@@ -54,20 +55,22 @@
 
 𐑦𐑜𐑟𐑦𐑨𐑿𐑑 𐑞 𐑓𐑪𐑤𐑴𐑦𐑯 𐑨𐑩𐑥𐑨𐑯𐑛 𐑢𐑦𐑞𐑦𐑯 𐑞 𐑮𐑿𐑑 𐑛𐑦𐑮𐑦𐑨𐑑𐑩𐑮𐑦 𐑪𐑓 𐑓𐑦𐑕 𐑐𐑮𐑴𐑡𐑦𐑨𐑑:
 
-
+```bash
+qmk config user.overlay_dir="$(pwd)"
+```
 
 ### 2. Building the Firmware
 
 𐑿𐑑𐑦𐑤𐑲𐑟 𐑞 𐑕𐑑𐑮𐑳𐑨𐑑𐑿𐑮 𐑨𐑩𐑥𐑐𐑲𐑤𐑱𐑿𐑯 𐑨𐑩𐑥𐑨𐑯𐑛𐑟. QMK 𐑢𐑦𐑤 𐑷𐑴𐑑𐑴𐑥𐑨𐑑𐑦𐑨𐑩𐑤𐑦 𐑛𐑦𐑑𐑦𐑨𐑑 𐑨𐑯𐑛 𐑐𐑷𐑮𐑕 𐑞 .json 𐑓𐑲𐑤𐑟 𐑑𐑪 𐑜𐑦𐑯𐑩𐑮𐑱𐑑 𐑞 𐑚𐑲𐑯𐑩𐑮𐑦𐑟:
 
 # Build Franken-Planck
-qmk compile keyboards/planck/rev6/keymaps/franken-planck/franken-planck.json
+qmk compile -kb planck/rev6_drop -km franken_planck
 
 # Build Angela's Planck
-qmk compile keyboards/planck/rev6/keymaps/angelas-franken-planck/angelas-franken-planck.json
+qmk compile -kb planck/rev6_drop -km angelas_franken_planck
 
 # Build Macropad
-qmk compile keyboards/planck/rev6/keymaps/macropad-angela/keymap.json
+qmk compile -kb planck/rev6_drop -km macropad_angela
 
 
 ---

@@ -25,22 +25,23 @@ Os diretórios estão estruturados de forma precisa para que o compilador QMK po
 .
 ├── LICENSE
 ├── README.md
+├── qmk.json                          # QMK userspace build targets
 ├── angelas-franken-planck.pdf        # Visão geral do layout - Angela
 ├── franken-planck.pdf                # Visão geral do layout - Franken-Planck
 ├── macropad-angela.pdf               # Visão geral do layout - Macropad
 └── keyboards/
     └── planck/
-        └── rev6/
+        └── rev6_drop/
             └── keymaps/
-                ├── angelas-franken-planck/
-                │   ├── angelas-franken-planck.json
+                ├── angelas_franken_planck/
+                │   ├── keymap.json
                 │   ├── config.h
                 │   └── rules.mk
-                ├── franken-planck/
-                │   ├── franken-planck.json
+                ├── franken_planck/
+                │   ├── keymap.json
                 │   ├── config.h
                 │   └── rules.mk
-                └── macropad-angela/
+                └── macropad_angela/
                     ├── keymap.json
                     ├── config.h
                     └── rules.mk
@@ -54,20 +55,22 @@ Como este repositório reside fora da estrutura de diretórios padrão do QMK, v
 
 Execute o seguinte comando dentro do diretório raiz deste projeto:
 
-
+```bash
+qmk config user.overlay_dir="$(pwd)"
+```
 
 ### 2. Compilando o Firmware
 
 Utilize os comandos padrão de compilação. O QMK detectará e parseará automaticamente os arquivos .json para gerar os binários:
 
 # Compilar Franken-Planck
-qmk compile keyboards/planck/rev6/keymaps/franken-planck/franken-planck.json
+qmk compile -kb planck/rev6_drop -km franken_planck
 
 # Compilar o Planck da Angela
-qmk compile keyboards/planck/rev6/keymaps/angelas-franken-planck/angelas-franken-planck.json
+qmk compile -kb planck/rev6_drop -km angelas_franken_planck
 
 # Compilar o Macropad
-qmk compile keyboards/planck/rev6/keymaps/macropad-angela/keymap.json
+qmk compile -kb planck/rev6_drop -km macropad_angela
 
 
 ---

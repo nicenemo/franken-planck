@@ -25,22 +25,23 @@
 .
 ├── LICENSE
 ├── README.md
+├── qmk.json                          # QMK userspace build targets
 ├── angelas-franken-planck.pdf        # Angela 레이아웃 개요
 ├── franken-planck.pdf                # Franken-Planck 레이아웃 개요
 ├── macropad-angela.pdf               # 매크로 패드 레이아웃 개요
 └── keyboards/
     └── planck/
-        └── rev6/
+        └── rev6_drop/
             └── keymaps/
-                ├── angelas-franken-planck/
-                │   ├── angelas-franken-planck.json
+                ├── angelas_franken_planck/
+                │   ├── keymap.json
                 │   ├── config.h
                 │   └── rules.mk
-                ├── franken-planck/
-                │   ├── franken-planck.json
+                ├── franken_planck/
+                │   ├── keymap.json
                 │   ├── config.h
                 │   └── rules.mk
-                └── macropad-angela/
+                └── macropad_angela/
                     ├── keymap.json
                     ├── config.h
                     └── rules.mk
@@ -54,20 +55,22 @@
 
 이 프로젝트의 루트 디렉토리에서 다음 명령어를 실행합니다.
 
-
+```bash
+qmk config user.overlay_dir="$(pwd)"
+```
 
 ### 2. 펌웨어 빌드 (Building the Firmware)
 
 표준 컴파일 명령어를 사용합니다. QMK는 자동으로 .json 파일을 감지하고 분석하여 바이너리 파일을 생성합니다.
 
 # Franken-Planck 빌드
-qmk compile keyboards/planck/rev6/keymaps/franken-planck/franken-planck.json
+qmk compile -kb planck/rev6_drop -km franken_planck
 
 # Angela용 Planck 빌드
-qmk compile keyboards/planck/rev6/keymaps/angelas-franken-planck/angelas-franken-planck.json
+qmk compile -kb planck/rev6_drop -km angelas_franken_planck
 
 # 매크로 패드 빌드
-qmk compile keyboards/planck/rev6/keymaps/macropad-angela/keymap.json
+qmk compile -kb planck/rev6_drop -km macropad_angela
 
 
 ---

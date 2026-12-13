@@ -25,22 +25,23 @@
 .
 ├── LICENSE
 ├── README.md
+├── qmk.json                          # QMK userspace build targets
 ├── angelas-franken-planck.pdf        # Επισκόπηση διάταξης Angela
 ├── franken-planck.pdf                # Επισκόπηση διάταξης Franken-Planck
 ├── macropad-angela.pdf               # Επισκόπηση διάταξης Macropad
 └── keyboards/
     └── planck/
-        └── rev6/
+        └── rev6_drop/
             └── keymaps/
-                ├── angelas-franken-planck/
-                │   ├── angelas-franken-planck.json
+                ├── angelas_franken_planck/
+                │   ├── keymap.json
                 │   ├── config.h
                 │   └── rules.mk
-                ├── franken-planck/
-                │   ├── franken-planck.json
+                ├── franken_planck/
+                │   ├── keymap.json
                 │   ├── config.h
                 │   └── rules.mk
-                └── macropad-angela/
+                └── macropad_angela/
                     ├── keymap.json
                     ├── config.h
                     └── rules.mk
@@ -54,20 +55,22 @@
 
 Εκτελέστε την ακόλουθη εντολή στον ριζικό κατάλογο αυτού του έργου:
 
-
+```bash
+qmk config user.overlay_dir="$(pwd)"
+```
 
 ### 2. Κατασκευή του Firmware
 
 Χρησιμοποιήστε τις τυπικές εντολές μεταγλώττισης. Το QMK θα εντοπίσει και θα αναλύσει αυτόματα τα αρχεία .json για να δημιουργήσει τα εκτελέσιμα αρχεία:
 
 # Κατασκευή Franken-Planck
-qmk compile keyboards/planck/rev6/keymaps/franken-planck/franken-planck.json
+qmk compile -kb planck/rev6_drop -km franken_planck
 
 # Κατασκευή Angela's Planck
-qmk compile keyboards/planck/rev6/keymaps/angelas-franken-planck/angelas-franken-planck.json
+qmk compile -kb planck/rev6_drop -km angelas_franken_planck
 
 # Κατασκευή Macropad
-qmk compile keyboards/planck/rev6/keymaps/macropad-angela/keymap.json
+qmk compile -kb planck/rev6_drop -km macropad_angela
 
 
 ---

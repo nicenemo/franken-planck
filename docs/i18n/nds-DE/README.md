@@ -25,22 +25,23 @@ De Ordners sünd so opboot, dat de QMK-Compiler de Dateinen direktemang op dat H
 .
 ├── LICENSE
 ├── README.md
+├── qmk.json                          # QMK userspace build targets
 ├── angelas-franken-planck.pdf        # Layout-Översicht Angela
 ├── franken-planck.pdf                # Layout-Översicht Franken-Planck
 ├── macropad-angela.pdf               # Layout-Översicht Macro-Pad
 └── keyboards/
     └── planck/
-        └── rev6/
+        └── rev6_drop/
             └── keymaps/
-                ├── angelas-franken-planck/
-                │   ├── angelas-franken-planck.json
+                ├── angelas_franken_planck/
+                │   ├── keymap.json
                 │   ├── config.h
                 │   └── rules.mk
-                ├── franken-planck/
-                │   ├── franken-planck.json
+                ├── franken_planck/
+                │   ├── keymap.json
                 │   ├── config.h
                 │   └── rules.mk
-                └── macropad-angela/
+                └── macropad_angela/
                     ├── keymap.json
                     ├── config.h
                     └── rules.mk
@@ -54,20 +55,22 @@ Wieldat disse Repository buten de normole QMK-Ordnerstruktuur liggt, musst du de
 
 Fehr dissen Befehl in den Root-Ordner van düt Projekt ut:
 
-
+```bash
+qmk config user.overlay_dir="$(pwd)"
+```
 
 ### 2. Firmware buen
 
 Bruuk de Standard-Kompileerbefehlen. QMK finnt un parst de .json-Dateinen automaatsch, üm de Binärdateinen to maken:
 
 # Franken-Planck buen
-qmk compile keyboards/planck/rev6/keymaps/franken-planck/franken-planck.json
+qmk compile -kb planck/rev6_drop -km franken_planck
 
 # Angela ehr Planck buen
-qmk compile keyboards/planck/rev6/keymaps/angelas-franken-planck/angelas-franken-planck.json
+qmk compile -kb planck/rev6_drop -km angelas_franken_planck
 
 # Macro-Pad buen
-qmk compile keyboards/planck/rev6/keymaps/macropad-angela/keymap.json
+qmk compile -kb planck/rev6_drop -km macropad_angela
 
 
 ---

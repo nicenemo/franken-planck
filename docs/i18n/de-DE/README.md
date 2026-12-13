@@ -25,22 +25,23 @@ Die Verzeichnisse sind präzise so strukturiert, dass der QMK-Compiler die Datei
 .
 ├── LICENSE
 ├── README.md
+├── qmk.json                          # QMK userspace build targets
 ├── angelas-franken-planck.pdf        # Layout-Übersicht Angela
 ├── franken-planck.pdf                # Layout-Übersicht Franken-Planck
 ├── macropad-angela.pdf               # Layout-Übersicht Makro-Pad
 └── keyboards/
     └── planck/
-        └── rev6/
+        └── rev6_drop/
             └── keymaps/
-                ├── angelas-franken-planck/
-                │   ├── angelas-franken-planck.json
+                ├── angelas_franken_planck/
+                │   ├── keymap.json
                 │   ├── config.h
                 │   └── rules.mk
-                ├── franken-planck/
-                │   ├── franken-planck.json
+                ├── franken_planck/
+                │   ├── keymap.json
                 │   ├── config.h
                 │   └── rules.mk
-                └── macropad-angela/
+                └── macropad_angela/
                     ├── keymap.json
                     ├── config.h
                     └── rules.mk
@@ -54,20 +55,22 @@ Da sich dieses Repository außerhalb der standardmäßigen QMK-Verzeichnisstrukt
 
 Führen Sie den folgenden Befehl im Wurzelverzeichnis dieses Projekts aus:
 
-
+```bash
+qmk config user.overlay_dir="$(pwd)"
+```
 
 ### 2. Firmware bauen
 
 Nutzen Sie die Standard-Kompilierungsbefehle. QMK erkennt und parst die .json-Dateien automatisch, um die Binärdateien zu generieren:
 
 # Franken-Planck bauen
-qmk compile keyboards/planck/rev6/keymaps/franken-planck/franken-planck.json
+qmk compile -kb planck/rev6_drop -km franken_planck
 
 # Angela's Planck bauen
-qmk compile keyboards/planck/rev6/keymaps/angelas-franken-planck/angelas-franken-planck.json
+qmk compile -kb planck/rev6_drop -km angelas_franken_planck
 
 # Macropad bauen
-qmk compile keyboards/planck/rev6/keymaps/macropad-angela/keymap.json
+qmk compile -kb planck/rev6_drop -km macropad_angela
 
 
 ---

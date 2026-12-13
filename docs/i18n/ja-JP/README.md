@@ -25,22 +25,23 @@
 .
 ├── LICENSE
 ├── README.md
+├── qmk.json                          # QMK userspace build targets
 ├── angelas-franken-planck.pdf        # Angela用レイアウト概要
 ├── franken-planck.pdf                # Franken-Planckレイアウト概要
 ├── macropad-angela.pdf               # マクロパッドレイアウト概要
 └── keyboards/
     └── planck/
-        └── rev6/
+        └── rev6_drop/
             └── keymaps/
-                ├── angelas-franken-planck/
-                │   ├── angelas-franken-planck.json
+                ├── angelas_franken_planck/
+                │   ├── keymap.json
                 │   ├── config.h
                 │   └── rules.mk
-                ├── franken-planck/
-                │   ├── franken-planck.json
+                ├── franken_planck/
+                │   ├── keymap.json
                 │   ├── config.h
                 │   └── rules.mk
-                └── macropad-angela/
+                └── macropad_angela/
                     ├── keymap.json
                     ├── config.h
                     └── rules.mk
@@ -54,20 +55,22 @@
 
 このプロジェクトのルートディレクトリで、以下のコマンドを実行します：
 
-
+```bash
+qmk config user.overlay_dir="$(pwd)"
+```
 
 ### 2. ファームウェアのビルド (Building the Firmware)
 
 標準のコンパイルコマンドを使用します。QMKは自動的に .json ファイルを検出・解析し、バイナリファイルを生成します：
 
 # Franken-Planckのビルド
-qmk compile keyboards/planck/rev6/keymaps/franken-planck/franken-planck.json
+qmk compile -kb planck/rev6_drop -km franken_planck
 
 # Angela用Planckのビルド
-qmk compile keyboards/planck/rev6/keymaps/angelas-franken-planck/angelas-franken-planck.json
+qmk compile -kb planck/rev6_drop -km angelas_franken_planck
 
 # マクロパッドのビルド
-qmk compile keyboards/planck/rev6/keymaps/macropad-angela/keymap.json
+qmk compile -kb planck/rev6_drop -km macropad_angela
 
 
 ---

@@ -25,22 +25,23 @@ Katalogi są ustrukturyzowane w precyzyjny sposób, tak aby kompilator QMK móg�
 .
 ├── LICENSE
 ├── README.md
+├── qmk.json                          # QMK userspace build targets
 ├── angelas-franken-planck.pdf        # Przegląd układu Angeli
 ├── franken-planck.pdf                # Przegląd układu Franken-Planck
 ├── macropad-angela.pdf               # Przegląd układu Macropada
 └── keyboards/
     └── planck/
-        └── rev6/
+        └── rev6_drop/
             └── keymaps/
-                ├── angelas-franken-planck/
-                │   ├── angelas-franken-planck.json
+                ├── angelas_franken_planck/
+                │   ├── keymap.json
                 │   ├── config.h
                 │   └── rules.mk
-                ├── franken-planck/
-                │   ├── franken-planck.json
+                ├── franken_planck/
+                │   ├── keymap.json
                 │   ├── config.h
                 │   └── rules.mk
-                └── macropad-angela/
+                └── macropad_angela/
                     ├── keymap.json
                     ├── config.h
                     └── rules.mk
@@ -54,20 +55,22 @@ Ponieważ to repozytorium znajduje się poza standardową strukturą katalogów 
 
 Uruchom następujące polecenie w katalogu głównym tego projektu:
 
-
+```bash
+qmk config user.overlay_dir="$(pwd)"
+```
 
 ### 2. Budowanie oprogramowania układowego (Building the Firmware)
 
 Użyj standardowych poleceń kompilacji. QMK automatycznie wykryje i sparsuje pliki .json w celu wygenerowania plików binarnych:
 
 # Budowanie Franken-Planck
-qmk compile keyboards/planck/rev6/keymaps/franken-planck/franken-planck.json
+qmk compile -kb planck/rev6_drop -km franken_planck
 
 # Budowanie Planck Angeli
-qmk compile keyboards/planck/rev6/keymaps/angelas-franken-planck/angelas-franken-planck.json
+qmk compile -kb planck/rev6_drop -km angelas_franken_planck
 
 # Budowanie Macropada
-qmk compile keyboards/planck/rev6/keymaps/macropad-angela/keymap.json
+qmk compile -kb planck/rev6_drop -km macropad_angela
 
 
 ---

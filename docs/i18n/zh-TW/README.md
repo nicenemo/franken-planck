@@ -25,22 +25,23 @@
 .
 ├── LICENSE
 ├── README.md
+├── qmk.json                          # QMK userspace build targets
 ├── angelas-franken-planck.pdf        # Angela 佈局總覽
 ├── franken-planck.pdf                # Franken-Planck 佈局總覽
 ├── macropad-angela.pdf               # 巨集按鍵墊佈局總覽
 └── keyboards/
     └── planck/
-        └── rev6/
+        └── rev6_drop/
             └── keymaps/
-                ├── angelas-franken-planck/
-                │   ├── angelas-franken-planck.json
+                ├── angelas_franken_planck/
+                │   ├── keymap.json
                 │   ├── config.h
                 │   └── rules.mk
-                ├── franken-planck/
-                │   ├── franken-planck.json
+                ├── franken_planck/
+                │   ├── keymap.json
                 │   ├── config.h
                 │   └── rules.mk
-                └── macropad-angela/
+                └── macropad_angela/
                     ├── keymap.json
                     ├── config.h
                     └── rules.mk
@@ -54,20 +55,22 @@
 
 請在此專案的根目錄下執行以下指令：
 
-
+```bash
+qmk config user.overlay_dir="$(pwd)"
+```
 
 ### 2. 建置韌體 (Building the Firmware)
 
 使用標準的 QMK 編譯指令。QMK 會自動偵測並解析 .json 檔案来產生二進位韌體：
 
 # 建置 Franken-Planck 佈局
-qmk compile keyboards/planck/rev6/keymaps/franken-planck/franken-planck.json
+qmk compile -kb planck/rev6_drop -km franken_planck
 
 # 建置 Angela 的 Planck 佈局
-qmk compile keyboards/planck/rev6/keymaps/angelas-franken-planck/angelas-franken-planck.json
+qmk compile -kb planck/rev6_drop -km angelas_franken_planck
 
 # 建置 巨集按鍵墊（Macropad）
-qmk compile keyboards/planck/rev6/keymaps/macropad-angela/keymap.json
+qmk compile -kb planck/rev6_drop -km macropad_angela
 
 
 ---

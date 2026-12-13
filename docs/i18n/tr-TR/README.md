@@ -25,22 +25,23 @@ Dizinler, QMK derleyicisinin (QMK compiler) dosyaları doğrudan ana depo ile e�
 .
 ├── LICENSE
 ├── README.md
+├── qmk.json                          # QMK userspace build targets
 ├── angelas-franken-planck.pdf        # Düzen genel görünümü Angela
 ├── franken-planck.pdf                # Düzen genel görünümü Franken-Planck
 ├── macropad-angela.pdf               # Düzen genel görünümü Makro Ped
 └── keyboards/
     └── planck/
-        └── rev6/
+        └── rev6_drop/
             └── keymaps/
-                ├── angelas-franken-planck/
-                │   ├── angelas-franken-planck.json
+                ├── angelas_franken_planck/
+                │   ├── keymap.json
                 │   ├── config.h
                 │   └── rules.mk
-                ├── franken-planck/
-                │   ├── franken-planck.json
+                ├── franken_planck/
+                │   ├── keymap.json
                 │   ├── config.h
                 │   └── rules.mk
-                └── macropad-angela/
+                └── macropad_angela/
                     ├── keymap.json
                     ├── config.h
                     └── rules.mk
@@ -54,20 +55,22 @@ Bu depo standart QMK dizin yapısının dışında kaldığından, derleme işle
 
 Bu komutu projenin kök dizininde çalıştırın:
 
-
+```bash
+qmk config user.overlay_dir="$(pwd)"
+```
 
 ### 2. Donanım Yazılımını (Firmware) Derleme
 
 Standart derleme komutlarını kullanın. QMK, ikili dosyaları (binaries) oluşturmak için .json dosyalarını otomatik olarak algılayıp ayrıştıracaktır:
 
 # Franken-Planck Derleme
-qmk compile keyboards/planck/rev6/keymaps/franken-planck/franken-planck.json
+qmk compile -kb planck/rev6_drop -km franken_planck
 
 # Angela'nın Planck'ını Derleme
-qmk compile keyboards/planck/rev6/keymaps/angelas-franken-planck/angelas-franken-planck.json
+qmk compile -kb planck/rev6_drop -km angelas_franken_planck
 
 # Makro Ped Derleme
-qmk compile keyboards/planck/rev6/keymaps/macropad-angela/keymap.json
+qmk compile -kb planck/rev6_drop -km macropad_angela
 
 
 ---
